@@ -73,4 +73,59 @@
     <p>3. 甲方不得禁止承租方申請租金補貼、報稅或遷入戶籍。</p>
     <p>4. 甲方授權乙方代收租屋斡旋金及簽約租押金，並於簽約後一併結清。</p>
 
-    <h3>五
+     <h3>第五條：服務報酬</h3>
+    <div class="checkbox-group">
+        <input type="checkbox"> 代租：一個月租金 <br>
+        <input type="checkbox"> 代管：月租金10% (未足1000元以1000元計) <br>
+        <input type="checkbox"> 代租+代管 (10年內新大樓)：1.5個月租金 <br>
+        <input type="checkbox"> 代租+代管 (10年以上房屋)：2個月租金 <br>
+        <input type="checkbox"> 同房客續約+代管：0.8個月租金  
+    </div>
+
+    <h3>第六條：特約條款</h3>
+    <p>1. 出租房屋若自然使用損壞出租人須負擔修繕責任 。<br>2. 業務人員不得代收租金 。</p>
+
+    <div class="footer-info">
+        <div>
+            <strong>甲方(委託人)簽章處：</strong><br>
+            <canvas id="sig-pad" class="sig-area"></canvas>
+            <button onclick="clearSig()" style="background:#95a5a6; padding:5px 10px; font-size:12px; margin-top:5px;">清除重簽</button>
+        </div>
+        <div>
+            <p>身分證字號：<input type="text" class="input-line" style="width:150px"> </p>
+            <p>聯絡手機：<input type="text" class="input-line" style="width:150px"> </p>
+            <p>簽署日期：<input type="text" class="input-line" style="width:120px"> </p>
+        </div>
+    </div>
+</div>
+
+<div class="btn-box">
+    <button onclick="savePDF()">確認無誤，產出 PDF</button>
+</div>
+
+<script>
+    const canvas = document.getElementById('sig-pad');
+    const signaturePad = new SignaturePad(canvas);
+
+    function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        canvas.getContext("2d").scale(ratio, ratio);
+    }
+    window.onresize = resizeCanvas;
+    window.onload = resizeCanvas;
+
+    function clearSig() { signaturePad.clear(); }
+    function savePDF() {
+        if (signaturePad.isEmpty()) {
+            alert("屋主請先完成簽名");
+        } else {
+            window.print();
+        }
+    }
+</script>
+
+</body>
+</html>
+
